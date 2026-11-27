@@ -1,0 +1,46 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8.6875rem; // 139px
+  padding: 5.5625rem 0;
+  text-align: center;
+
+  @include mobile {
+    gap: 7.0625rem; // 113px
+    padding: 5.375rem 0;
+  }
+
+  &__title {
+    color: $color-primary;
+    font-size: 18rem; // 288px
+    font-weight: $font-bold;
+    line-height: 1;
+
+    @include mobile {
+      font-size: 6rem; // 96px
+    }
+  }
+
+  &__text {
+    color: $color-primary;
+    font-size: 2.25rem; // 36px
+
+    @include mobile {
+      max-width: 16.25rem; // 260px, coupe la phrase comme sur la maquette
+      font-size: $font-size-m;
+    }
+  }
+
+  &__link {
+    font-size: $font-size-m;
+    text-decoration: underline;
+
+    @include mobile {
+      font-size: 0.875rem; // 14px
+    }
+  }
+}
