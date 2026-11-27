@@ -11,8 +11,9 @@ function Logement() {
   const logement = logements.find((item) => item.id === id)
 
   // Id inconnu : on renvoie vers la page 404
+  // replace remplace l'adresse fausse dans l'historique, sinon le bouton retour ramène sur la 404
   if (!logement) {
-    return <Navigate to="/404" />
+    return <Navigate to="/404" replace />
   }
 
   // Le prénom et le nom de l'hôte s'affichent sur deux lignes
