@@ -1,0 +1,23 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.tag {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 7.1875rem; // 115px
+  height: 1.5625rem; // 25px
+  padding: 0 $spacing-s;
+  border-radius: $radius-m;
+  background-color: $color-primary;
+  color: $color-white;
+  font-size: 0.875rem; // 14px
+  font-weight: $font-bold;
+
+  @include mobile {
+    min-width: 5.25rem; // 84px
+    height: 1.125rem; // 18px
+    border-radius: $radius-s;
+    font-size: 0.625rem; // 10px
+  }
+}
