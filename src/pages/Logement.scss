@@ -80,6 +80,38 @@
     }
   }
 
+  // Les deux Collapse côte à côte, chacun de la même largeur
+  &__details {
+    display: flex;
+    align-items: flex-start;
+    gap: 4.75rem; // 76px
+    margin-top: 1.5rem; // 24px
+
+    .collapse {
+      flex: 1;
+    }
+
+    // Sur cette page, le titre des Collapse est plus petit que sur À propos
+    .collapse__header {
+      font-size: $font-size-m;
+
+      @include mobile {
+        font-size: $font-size-s;
+      }
+    }
+
+    @include mobile {
+      flex-direction: column;
+      align-items: stretch;
+      gap: $spacing-m;
+      margin-top: 1rem;
+    }
+  }
+
+  &__equipments {
+    list-style: none;
+  }
+
   &__host-picture {
     width: 4rem; // 64px
     height: 4rem;

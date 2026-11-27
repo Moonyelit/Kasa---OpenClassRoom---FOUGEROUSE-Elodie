@@ -2,6 +2,7 @@ import { useParams, Navigate } from 'react-router-dom'
 import Slideshow from '../components/Slideshow'
 import Tag from '../components/Tag'
 import Rating from '../components/Rating'
+import Collapse from '../components/Collapse'
 import logements from '../data/logements.json'
 import './Logement.scss'
 
@@ -46,6 +47,19 @@ function Logement() {
           </div>
           <Rating rating={logement.rating} />
         </div>
+      </section>
+
+      <section className="logement__details">
+        <Collapse title="Description">
+          <p>{logement.description}</p>
+        </Collapse>
+        <Collapse title="Équipements">
+          <ul className="logement__equipments">
+            {logement.equipments.map((equipment) => (
+              <li key={equipment}>{equipment}</li>
+            ))}
+          </ul>
+        </Collapse>
       </section>
     </main>
   )
