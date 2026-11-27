@@ -1,4 +1,5 @@
 import { useParams, Navigate } from 'react-router-dom'
+import Slideshow from '../components/Slideshow'
 import logements from '../data/logements.json'
 
 function Logement() {
@@ -12,6 +13,7 @@ function Logement() {
 
   return (
     <main className="logement">
+      <Slideshow pictures={logement.pictures} title={logement.title} />
       <h1>{logement.title}</h1>
     </main>
   )
