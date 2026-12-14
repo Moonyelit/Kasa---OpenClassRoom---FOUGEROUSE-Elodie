@@ -26,13 +26,20 @@ function Slideshow({ pictures, title }) {
 
   return (
     <div className="slideshow">
-      {/* La key change à chaque photo : React recrée l'image et l'animation CSS se rejoue */}
-      <img
-        key={current}
-        className="slideshow__image"
-        src={pictures[current]}
-        alt={`${title} - photo ${current + 1}`}
-      />
+      {/* Toutes les photos sont superposées, seule la photo courante est visible :
+          le changement se fait en fondu, sans flash blanc entre deux photos */}
+      {pictures.map((picture, index) => (
+        <img
+          key={index}
+          className={
+            index === current
+              ? 'slideshow__image slideshow__image--active'
+              : 'slideshow__image'
+          }
+          src={picture}
+          alt={`${title} - photo ${index + 1}`}
+        />
+      ))}
 
       {/* Flèches et compteur seulement s'il y a plusieurs photos */}
       {total > 1 && (

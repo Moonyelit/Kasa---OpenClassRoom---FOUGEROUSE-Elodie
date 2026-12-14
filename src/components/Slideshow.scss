@@ -10,19 +10,32 @@
   }
 
   &__image {
+    position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
     border-radius: $radius-l;
     object-fit: cover;
-    animation: fade-in 0.5s ease;
+    opacity: 0;
+    // L'ancienne photo reste visible dessous pendant 0.6s, puis disparaît d'un coup
+    transition: opacity 0s 0.6s;
 
     @include mobile {
       border-radius: $radius-m;
+    }
+
+    // La nouvelle photo apparaît en fondu par-dessus l'ancienne : pas de blanc entre les deux
+    &--active {
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 0.6s ease;
     }
   }
 
   &__arrow {
     position: absolute;
+    z-index: 2;
     top: 50%;
     transform: translateY(-50%);
     border: none;
@@ -57,6 +70,7 @@
 
   &__counter {
     position: absolute;
+    z-index: 2;
     bottom: 1.5625rem; // 25px
     left: 50%;
     transform: translateX(-50%);
@@ -67,16 +81,5 @@
     @include mobile {
       display: none;
     }
-  }
-}
-
-// Fondu à chaque changement de photo
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
   }
 }
