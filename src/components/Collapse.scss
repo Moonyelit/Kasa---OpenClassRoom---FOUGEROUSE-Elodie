@@ -44,10 +44,14 @@
     transition: max-height $transition;
   }
 
+  // Le texte part un peu plus haut et transparent, puis descend en apparaissant
   &__text {
     padding: 1.125rem $spacing-m $spacing-m;
     font-size: $font-size-m;
     font-weight: $font-regular;
+    opacity: 0;
+    transform: translateY(-1.25rem);
+    transition: opacity $transition, transform $transition;
 
     @include mobile {
       padding: 0.8125rem $spacing-m 1.1875rem;
@@ -63,6 +67,11 @@
     // Valeur technique pour l'animation, plus grande que le plus long contenu
     .collapse__content {
       max-height: 500px;
+    }
+
+    .collapse__text {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 }
