@@ -2,6 +2,12 @@
 @use '../styles/mixins' as *;
 
 .logement {
+  &__message {
+    margin-top: $spacing-xl;
+    font-size: $font-size-m;
+    text-align: center;
+  }
+
   &__infos {
     display: flex;
     justify-content: space-between;

@@ -1,13 +1,54 @@
+import { useState, useEffect } from 'react'
 import { useParams, Navigate } from 'react-router-dom'
 import Slideshow from '../components/Slideshow'
 import Tag from '../components/Tag'
 import Rating from '../components/Rating'
 import Collapse from '../components/Collapse'
-import logements from '../data/logements.json'
 import './Logement.scss'
 
 function Logement() {
   const { id } = useParams()
+  const [logements, setLogements] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState(false)
+
+  useEffect(() => {
+    fetch('/logements.json')
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Erreur ' + response.status)
+        }
+        return response.json()
+      })
+      .then((data) => {
+        setLogements(data)
+        setIsLoading(false)
+      })
+      .catch(() => {
+        setError(true)
+        setIsLoading(false)
+      })
+  }, [])
+
+  // Tant que les données ne sont pas arrivées, on ne peut pas savoir si l'id existe
+  if (isLoading) {
+    return (
+      <main className="logement">
+        <p className="logement__message">Chargement du logement...</p>
+      </main>
+    )
+  }
+
+  if (error) {
+    return (
+      <main className="logement">
+        <p className="logement__message">
+          Le logement n'a pas pu être chargé. Veuillez réessayer plus tard.
+        </p>
+      </main>
+    )
+  }
+
   const logement = logements.find((item) => item.id === id)
 
   // Id inconnu : on renvoie vers la page 404
