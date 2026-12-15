@@ -9,7 +9,8 @@ function Rating({ rating }) {
   const note = Number(rating)
 
   return (
-    <div className="rating" aria-label={`Note : ${note} sur 5`}>
+    // role="img" : les 5 étoiles sont lues comme une seule image, avec la note en description
+    <div className="rating" role="img" aria-label={`Note : ${note} sur 5`}>
       {stars.map((star) => (
         <img
           key={star}
